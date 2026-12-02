@@ -704,11 +704,21 @@ def capa(P):
         f = F("Black", 40); w = int(f.getlength(c["selo"])) + 60
         d.rounded_rectangle([540 - w // 2, 1010, 540 + w // 2, 1080], 16, fill=COBRE); d.text((540, 1045), c["selo"], font=f, fill=BRANCO, anchor="mm")
     y = 1110
-    for linha_, cr in [(c["linha1"], BRANCO), (c["linha2"], COBRE)]:
+    for linha_, cr in [(c["linha1"], c.get("cor1", BRANCO)), (c.get("linha2", ""), COBRE)]:
+        if not linha_: continue
         tam = 96
         while F("Black", tam).getlength(linha_) > 980: tam -= 4
         d.text((540, y), linha_, font=F("Black", tam), fill=cr, anchor="mt"); y += int(tam * 1.1)
-    if c.get("subtitulo"): d.text((540, y + 4), c["subtitulo"], font=F("Regular", 40), fill=BRANCO, anchor="mt"); y += 56
+    if c.get("subtitulo"):
+        st = c.get("subtitulo_tam", 40); fs = F(c.get("subtitulo_peso", "Regular"), st)
+        linhas_, at = [], ""
+        if "\n" in c["subtitulo"]: linhas_, at = c["subtitulo"].split("\n")[:-1], c["subtitulo"].split("\n")[-1]
+        for p_ in ([] if "\n" in c["subtitulo"] else c["subtitulo"].split(" ")):
+            if at and fs.getlength(at + " " + p_) > 940: linhas_.append(at); at = p_
+            else: at = (at + " " + p_).strip()
+        linhas_.append(at)
+        for l_ in linhas_: d.text((540, y + 4), l_, font=fs, fill=BRANCO, anchor="mt"); y += int(st * 1.3)
+        y += 4
     d.rectangle([440, y + 22, 640, y + 28], fill=COBRE)
     if c.get("nome"):
         d.text((540, y + 60), c["nome"], font=F("Bold", 46), fill=BRANCO, anchor="mt")

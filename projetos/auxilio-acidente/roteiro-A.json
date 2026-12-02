@@ -40,12 +40,15 @@
     "instante": 85.0,
     "zoom": 1.9,
     "deslocamento_y": 150,
-    "selo": "INSS · AUXÍLIO-ACIDENTE",
-    "linha1": "VOLTOU A TRABALHAR",
-    "linha2": "COM SEQUELA?",
-    "subtitulo": "Entenda o auxílio-acidente do INSS",
+    "selo": "INSS",
+    "linha1": "AUXÍLIO-ACIDENTE",
+    "linha2": "",
+    "subtitulo": "A forma como você trabalha\nnão é mais a mesma?",
     "nome": "Jessica Vidal Bachmann",
-    "registro": "Moraes Silva & Massimino Advogados"
+    "registro": "Moraes Silva & Massimino Advogados",
+    "cor1": "#C57A55",
+    "subtitulo_tam": 50,
+    "subtitulo_peso": "Bold"
   },
   "blocos": [
     {
