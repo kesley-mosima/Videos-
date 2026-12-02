@@ -97,11 +97,12 @@
     "zoom": 1.9,
     "deslocamento_y": 150,
     "selo": "INSS · AUXÍLIO-ACIDENTE",
-    "nome": "[Nome da advogada]",
-    "registro": "OAB/SC nº [00.000]  ·  Moraes Silva & Massimino Advogados",
+    "nome": "",
+    "registro": "MORAES SILVA & MASSIMINO ADVOGADOS",
     "linha1": "ACIDENTE FORA",
     "linha2": "DO TRABALHO?",
-    "subtitulo": "Você ainda pode ter direito ao auxílio-acidente"
+    "subtitulo": "Você ainda pode ter direito ao auxílio-acidente",
+    "handle": "@mosimaadv"
   },
   "blocos": [
     {

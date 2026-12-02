@@ -369,6 +369,13 @@ class Projeto:
         return res
 
     # ---------- áudio e vídeo base ----------
+    def filtro_cor(self):
+        """Tone mapping HDR→SDR (gravações HLG/PQ do iPhone); vazio para vídeos SDR."""
+        trc = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer",
+                              "-of", "csv=p=0", self.video], capture_output=True, text=True).stdout.strip()
+        return ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=mobius:desat=0,"
+                "zscale=t=bt709:m=bt709:r=tv,format=yuv420p,") if trc in ("arib-std-b67", "smpte2084") else ""
+
     def gerar_base(self):
         out = os.path.join(self.saida, "base.mkv")
         if self.r.get("reusar_base") and os.path.exists(out):
@@ -685,7 +692,7 @@ def render(P, so_quadros=None):
 def capa(P):
     c = P.r["capa"]; out = os.path.join(P.saida, "capa.png"); tmp = out + ".q.png"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(c["instante"]), "-i", P.video, "-frames:v", "1",
-                    "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},unsharp=5:5:0.6", tmp], check=True)
+                    "-vf", f"{P.filtro_cor()}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},unsharp=5:5:0.6", tmp], check=True)
     foto = Image.open(tmp).convert("RGBA"); os.remove(tmp)
     z = c.get("zoom", 1.25); fw, fh = int(W * z), int(H * z); dy = c.get("deslocamento_y", 60)
     im = foto.resize((fw, fh), Image.LANCZOS).crop(((fw - W) // 2, dy, (fw - W) // 2 + W, dy + H))
@@ -703,8 +710,12 @@ def capa(P):
         d.text((540, y), linha_, font=F("Black", tam), fill=cr, anchor="mt"); y += int(tam * 1.1)
     if c.get("subtitulo"): d.text((540, y + 4), c["subtitulo"], font=F("Regular", 40), fill=BRANCO, anchor="mt"); y += 56
     d.rectangle([440, y + 22, 640, y + 28], fill=COBRE)
-    d.text((540, y + 60), c["nome"], font=F("Bold", 46), fill=BRANCO, anchor="mt")
-    d.text((540, y + 118), c["registro"], font=F("Regular", 30), fill="#E9D3C6", anchor="mt")
+    if c.get("nome"):
+        d.text((540, y + 60), c["nome"], font=F("Bold", 46), fill=BRANCO, anchor="mt")
+        d.text((540, y + 118), c.get("registro", ""), font=F("Regular", 30), fill="#E9D3C6", anchor="mt")
+    else:
+        d.text((540, y + 60), c.get("registro", "MORAES SILVA & MASSIMINO ADVOGADOS"), font=F("Bold", 36), fill=BRANCO, anchor="mt")
+        if c.get("handle"): d.text((540, y + 112), c["handle"], font=F("Bold", 34), fill=COBRE, anchor="mt")
     d.rectangle([0, H - 40, W, H], fill=COBRE)
     im.convert("RGB").save(out, quality=95)
     chk = im.convert("RGB"); dc = ImageDraw.Draw(chk); top = (H - 1350) // 2
