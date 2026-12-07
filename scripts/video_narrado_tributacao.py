@@ -13,6 +13,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJ = os.path.join(RAIZ, "projetos", "tributacao-venda-imoveis")
 FONTES = os.path.join(RAIZ, "identidade-visual", "fontes")
 SAIDA = os.path.join(PROJ, "saida"); os.makedirs(SAIDA, exist_ok=True)
+NOME = "tributacao-venda-imoveis"
 
 W, H, FPS, M = 1080, 1920, 30, 90
 FUNDO, VERDE, COBRE, CINZA, CARVAO, BRANCO = "#FBFAF7", "#2E5156", "#C57A55", "#A0A09E", "#464646", "#FFFFFF"
@@ -320,7 +321,7 @@ def render():
         ms = int((inicios[i] + 0.2) * 1000); filtros.append(f"[{i+1}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay={ms}|{ms}[a{i}]")
     fc = ";".join(filtros) + ";" + "".join(f"[a{i}]" for i in range(7)) + \
          f"amix=inputs=7:normalize=0,loudnorm=I=-14:TP=-1.5,aresample=44100,apad,atrim=0:{t_acum:.3f}[out]"
-    tmp = os.path.join(SAIDA, "_final.tmp.mp4"); fin = os.path.join(SAIDA, "tributacao-venda-imoveis.mp4")
+    tmp = os.path.join(SAIDA, "_final.tmp.mp4"); fin = os.path.join(SAIDA, NOME + ".mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video] + entradas + ["-filter_complex", fc, "-map", "0:v", "-map", "[out]",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2", "-movflags", "+faststart", "-f", "mp4", tmp], check=True)
     os.replace(tmp, fin)
