@@ -1,7 +1,7 @@
 """Vídeo narrado (tipografia cinética, padrão Mosima): empresa vendendo imóvel — hoje (6,73%) x 2027 (CBS) x 2033 (IBS+CBS).
 
 Premissas: lucro presumido, imóvel no estoque, venda R$ 500 mil, custo (redutor de ajuste) R$ 300 mil,
-adicional do IRPJ integral, CBS de referência ~8,8% (projeção), IBS+CBS ~26,5% em 2033 (projeção), redução de 50%.
+adicional do IRPJ integral, CBS de referência 11,3% (TCU), 11,2% em 2027, IBS+CBS ~26,5% em 2033 (projeção), redução de 50%.
 Reusa o motor de video_narrado_tributacao.py.  Uso: python3 video_narrado_pj_hoje_2027.py previas | render | capa
 """
 import os, sys
@@ -19,7 +19,7 @@ B.NARRA = [
     "Hoje, no lucro presumido, com o imóvel no estoque, são cinco tributos sobre o preço. Imposto de renda, um vírgula dois por cento. Adicional, até zero vírgula oito. C-S-L-L, um vírgula zero oito. PIS e Cofins, três vírgula sessenta e cinco. Total: até seis vírgula setenta e três por cento.",
     "Numa venda de quinhentos mil, são até trinta e três mil, seiscentos e cinquenta reais. Com lucro, ou sem lucro.",
     "Em dois mil e vinte e sete, PIS e Cofins saem. Entra a C-B-S, com redução de cinquenta por cento, sobre o preço menos o redutor de ajuste, que em geral é o custo do imóvel. O I-B-S fica quase zerado até dois mil e vinte e oito. Imposto de renda e C-S-L-L continuam.",
-    "No mesmo exemplo, com o imóvel comprado por trezentos mil, a C-B-S incide sobre duzentos mil. Cerca de oito mil e oitocentos. O total cai para perto de vinte e quatro mil.",
+    "No mesmo exemplo, com o imóvel comprado por trezentos mil, a C-B-S incide sobre duzentos mil. Cerca de onze mil e duzentos. O total cai para perto de vinte e seis mil e seiscentos.",
     "Mas o salto vem depois. Em dois mil e trinta e três, com o I-B-S completo, o total passa de quarenta mil. E, se o custo for baixo, o redutor é pequeno, e o imposto sobe mais. Por isso, documente o custo de cada imóvel ainda em dois mil e vinte e seis.",
     "Antes de vender pela empresa, oriente seu cliente a falar com o advogado de sua confiança.",
 ]
@@ -82,20 +82,20 @@ def cena(i):
         sai = Palavras([[("PIS", CINZA, "risco"), ("+", CINZA, "risco"), ("Cofins:", CINZA, "risco"), ("3,65%", CINZA, "risco")]], y + 42, q(3, "pis e cofins saem") + 0.2, tam=62, peso="Bold")
         y2 = sai.y_fim + 30
         ent_l = Sprite(spr_texto("ENTRA", fl, COBRE, esp=5), M, y2, q(3, "entra a"), sobe=0)
-        ent = Palavras([P("CBS: ~8,8% × 50% = ~4,4%")], y2 + 42, q(3, "entra a") + 0.1, tam=62, peso="Bold")
+        ent = Palavras([P("CBS: 11,2% × 50% = 5,6%")], y2 + 42, q(3, "entra a") + 0.1, tam=62, peso="Bold")
         sub = Sprite(spr_texto("sobre o preço menos o redutor de ajuste", F("Regular", 38), CARVAO), M, ent.y_fim + 4, q(3, "sobre o preço"))
         ibs = Sprite(spr_texto("IBS: quase zero até 2028", F("Bold", 40), VERDE), M, ent.y_fim + 74, q(3, "o i-b-s"))
         els += [sai, ent_l, ent, sub, ibs]
         c, p = card("check", "IRPJ + CSLL continuam", "até 3,08% sobre o preço", tit_tam=44)
         els.append(Sprite(c, M - p, ent.y_fim + 160 - p, q(3, "imposto de renda e")))
-        els.append(rodape("CBS de referência ~8,8%: projeção; a alíquota sai por resolução do Senado.\nLC 214/2025: redução de 50% na venda de imóveis e redutor de ajuste.", 1462, q(3, "imposto de renda e") + 0.5))
+        els.append(rodape("CBS: 11,3% calculado pelo TCU (Acórdão 2.933/2026), menos 0,1 ponto\nem 2027. Senado fixa até 15/12/2026. LC 214/2025: redução de 50%.", 1462, q(3, "imposto de renda e") + 0.5))
     elif i == 4:
         els.append(Sprite(kicker("Venda R$ 500 mil · custo R$ 300 mil"), M, Y_K, 0.0, sobe=0))
         tit = Palavras([P("Hoje x"), P("2027", COBRE, "sub")], Y_T, 0.1); els.append(tit)
         y0 = tit.y_fim + 40; fh = F("Bold", 30)
         X1, X2 = WP - 370, WP - 90
         rot = [("IRPJ + adicional", "R$ 10.000", "R$ 10.000"), ("CSLL", "R$ 5.400", "R$ 5.400"),
-               ("PIS/Cofins", "R$ 18.250", "—"), ("CBS · 4,4% × R$ 200 mil", "—", "R$ 8.800"), ("IBS", "—", "~0")]
+               ("PIS/Cofins", "R$ 18.250", "—"), ("CBS · 5,6% × R$ 200 mil", "—", "R$ 11.200"), ("IBS", "—", "~0")]
         alt = [70] + [106] * 5 + [130]; hpan = sum(alt) + 40
         pan, pad = sombra_card(WP, hpan); els.append(Sprite(pan, M - pad, y0 - pad, 0.3, sobe=12))
         t_hoje = 0.5; t_27 = q(4, "a c-b-s incide"); t_tot = q(4, "o total cai")
@@ -112,13 +112,13 @@ def cena(i):
             col.alpha_composite(linha_tab([(v, X2, "rm", VERDE, F("Black", 40))], hh), (0, yb)); yb += hh
         els.append(Sprite(col, M + 35, yy, t_27, sobe=10))
         tot = linha_tab([("Total", 10, "lm", VERDE, F("Black", 40)), ("R$ 33.650", X1, "rm", CARVAO, F("Black", 40)),
-                         ("~R$ 24.200", X2, "rm", COBRE, F("Black", 42))], alt[-1], "x")
+                         ("~R$ 26.600", X2, "rm", COBRE, F("Black", 42))], alt[-1], "x")
         els.append(Sprite(tot, M + 35, yy + sum(alt[:-1]), t_tot, sobe=14))
         els.append(rodape("Redutor de ajuste = custo de aquisição atualizado (compra de pessoa física).\nRedutor social não considerado. Projeção, sujeita à regulamentação.", 1462, t_tot + 0.6))
     elif i == 5:
         els.append(Sprite(kicker("E depois de 2027"), M, Y_K, 0.0, sobe=0))
         tit = Palavras([P("O salto"), P("vem depois", COBRE, "sub")], Y_T, 0.1); els.append(tit)
-        barras = [("Hoje", 33650, "R$ 33.650", CINZA, 0.4), ("2027", 24200, "~R$ 24.200", VERDE, 0.8),
+        barras = [("Hoje", 33650, "R$ 33.650", CINZA, 0.4), ("2027", 26600, "~R$ 26.600", VERDE, 0.8),
                   ("2033", 41900, "~R$ 41.900", COBRE, q(5, "em dois mil e trinta"))]
         y = tit.y_fim + 40; wmax = WP - 330
         for rot, v, txt, cor, t0 in barras:
