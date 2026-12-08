@@ -22,17 +22,17 @@ CENAS = [
     [(206.20, 216.10)],                                        # 7  Antes de vender...
 ]
 
-# tratamento para voz "distante" (gravação 16 kHz mono, com eco do cômodo):
-# ruído -> portão suave (reduz a cauda de eco entre palavras) -> EQ (corpo, menos "caixa", presença)
-# -> reamostra e recompõe agudos -> compressão para trazer a voz à frente -> limitador
+# tratamento da voz (gravação 16 kHz mono, com eco do cômodo e ruído de fundo):
+# limpeza de ruído (antes de qualquer ganho) -> EQ (corpo, menos "caixa", presença moderada)
+# -> de-esser (chiado do "s") -> compressão
+# -> portão depois da compressão (-30 dB) (abaixa o fundo e a cauda de eco nas pausas) -> limitador
 TRATAMENTO = ",".join([
-    "highpass=f=85", "afftdn=nf=-25:nr=14:tn=1",
-    "agate=threshold=0.025:ratio=2:range=0.25:attack=8:release=180",
-    "equalizer=f=140:t=q:w=1:g=2.5", "equalizer=f=450:t=q:w=1.2:g=-3.5",
-    "equalizer=f=2800:t=q:w=1:g=3", "equalizer=f=5200:t=q:w=1:g=2",
-    "aresample=44100", "aexciter=amount=1.6:drive=7:blend=0:freq=6000:ceil=16000",
-    "acompressor=threshold=-24dB:ratio=4:attack=4:release=70:makeup=2",
-    "alimiter=limit=0.89:attack=3:release=40",
+    "highpass=f=90", "afftdn=nf=-30:nr=22:tn=1", "afftdn=nf=-35:nr=10",
+    "equalizer=f=140:t=q:w=1:g=2", "equalizer=f=450:t=q:w=1.2:g=-3.5", "equalizer=f=2800:t=q:w=1:g=2",
+    "aresample=44100", "deesser=i=0.8:m=0.6:f=0.4:s=o",
+    "acompressor=threshold=-24dB:ratio=3:attack=6:release=90:makeup=1.5",
+    "agate=threshold=0.05:ratio=10:range=0.03:attack=3:release=150:knee=2",
+    "lowpass=f=11000", "alimiter=limit=0.89:attack=3:release=40",
 ])
 
 sil = [tuple(map(float, l.split())) for l in open(os.path.join(PROJ, "voz", "silencios.txt"))]
