@@ -9,6 +9,7 @@ import json, os, subprocess
 PROJ = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "projetos", "pj-hoje-2027")
 SRC = os.path.join(PROJ, "voz", "nova-gravacao-25.m4a")
 PAUSA_MAX, PAUSA_NOVA = 0.55, 0.35          # pausas acima de 0,55 s viram 0,35 s
+TEMPO = 1.10                                # aceleração da fala (sem mudar o tom)
 
 # trechos mantidos por cena (segundos da gravação original); entre eles, cortes de regravação
 CENAS = [
@@ -41,9 +42,9 @@ for i, trechos in enumerate(CENAS):
         filtros.append(f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.015,afade=t=out:st={b-a-0.02:.3f}:d=0.02[s{k}]")
         m.append([a, b, t]); t += b - a
     cadeia = "".join(f"[s{k}]" for k in range(len(segs))) + f"concat=n={len(segs)}:v=0:a=1," \
-             "highpass=f=80,afftdn=nf=-28,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,aresample=44100[out]"
+             f"atempo={TEMPO},highpass=f=80,afftdn=nf=-28,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,aresample=44100[out]"
     dst = os.path.join(PROJ, "audio", f"proc0{i+1}.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-filter_complex", ";".join(filtros) + ";" + cadeia,
                     "-map", "[out]", "-ac", "1", dst], check=True)
-    mapa.append(m); print(f"cena {i+1}: {t:.2f}s ({len(segs)} pedaços)")
-json.dump(mapa, open(os.path.join(PROJ, "voz", "mapa.json"), "w"))
+    mapa.append(m); print(f"cena {i+1}: {t / TEMPO:.2f}s ({len(segs)} pedaços)")
+json.dump({"tempo": TEMPO, "mapa": mapa}, open(os.path.join(PROJ, "voz", "mapa.json"), "w"))

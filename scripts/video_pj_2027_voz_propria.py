@@ -12,7 +12,8 @@ import video_narrado_tributacao as B
 B.SAIDA = os.path.join(B.PROJ, "saida-voz-propria"); os.makedirs(B.SAIDA, exist_ok=True)
 B.NOME = "empresa-venda-imovel-hoje-2027-voz-propria"
 B.AUD = [B.dur_audio(i) for i in range(7)]
-MAPA = json.load(open(os.path.join(B.PROJ, "voz", "mapa.json")))
+_m = json.load(open(os.path.join(B.PROJ, "voz", "mapa.json")))
+TEMPO, MAPA = _m["tempo"], _m["mapa"]
 
 # instante (s na gravação original) em que cada trecho começa a ser falado
 ORIG = {
@@ -29,9 +30,9 @@ ORIG = {
 
 def no_corte(cena, t):
     for a, b, ini in MAPA[cena]:
-        if t < a: return ini
-        if t < b: return ini + t - a
-    a, b, ini = MAPA[cena][-1]; return ini + b - a
+        if t < a: return ini / TEMPO
+        if t < b: return (ini + t - a) / TEMPO
+    a, b, ini = MAPA[cena][-1]; return (ini + b - a) / TEMPO
 
 def quando(cena, trecho, atraso=-0.15):
     return max(0.0, 0.2 + no_corte(cena, ORIG[(cena, trecho.lower())]) + atraso)
