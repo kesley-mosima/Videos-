@@ -1,4 +1,11 @@
 saida/_*
 saida/cena0*.mp4
 saida/concat.txt
+saida-voz-propria/_*
+saida-voz-propria/cena0*.mp4
+saida-voz-propria/concat.txt
 audio/cena0*.wav
+audio-sintetico/cena0*.wav
+voz/mono16.wav
+voz/trechos.m4a
+voz/conferencia*.m4a

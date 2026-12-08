@@ -119,8 +119,8 @@ def cena(i):
         els.append(Sprite(kicker("E depois de 2027"), M, Y_K, 0.0, sobe=0))
         tit = Palavras([P("O salto"), P("vem depois", COBRE, "sub")], Y_T, 0.1); els.append(tit)
         barras = [("Hoje", 33650, "R$ 33.650", CINZA, 0.4), ("2027", 26600, "~R$ 26.600", VERDE, 0.8),
-                  ("2033", 41900, "~R$ 41.900", COBRE, q(5, "em dois mil e trinta"))]
-        y = tit.y_fim + 40; wmax = WP - 330
+                  ("2033", 41900, "mais de R$ 40 mil", COBRE, q(5, "em dois mil e trinta"))]
+        y = tit.y_fim + 40; wmax = WP - 400
         for rot, v, txt, cor, t0 in barras:
             im = Image.new("RGBA", (WP, 100), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
             d.text((0, 22), rot, font=F("Bold", 36), fill=VERDE, anchor="lm")
@@ -132,7 +132,7 @@ def cena(i):
         y += 20
         for tp, t1, s1, tr in dados:
             c, p = card(tp, t1, s1, tit_tam=42); els.append(Sprite(c, M - p, y - p, q(5, tr))); y += c.height - 2 * p + 30
-        els.append(rodape("2033: IBS + CBS ~26,5% × 50% = 13,25% sobre R$ 200 mil, mais IRPJ e CSLL.\nProjeção. Transição do IBS de 2029 a 2033.", 1475, q(5, "por isso") + 0.6))
+        els.append(rodape("2033: IBS + CBS com redução de 50% sobre R$ 200 mil, mais IRPJ e CSLL.\nProjeção: alíquota combinada ainda indefinida (26,5% ou mais).", 1475, q(5, "por isso") + 0.6))
     elif i == 6:
         tit = Palavras([P("Antes de vender"), P("pela empresa, oriente"), P("seu cliente a falar"), P("com o") + P("advogado", COBRE, "sub"), P("de sua confiança.", COBRE, "sub")],
                        400, 0.1, tam=84, centro=True)
