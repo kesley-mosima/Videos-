@@ -9,7 +9,7 @@ import json, os, subprocess
 PROJ = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "projetos", "pj-hoje-2027")
 SRC = os.path.join(PROJ, "voz", "nova-gravacao-25.m4a")
 PAUSA_MAX, PAUSA_NOVA = 0.55, 0.35          # pausas acima de 0,55 s viram 0,35 s
-TEMPO = 1.10                                # aceleração da fala (sem mudar o tom)
+TEMPO = 1.15                                # aceleração da fala (sem mudar o tom)
 
 # trechos mantidos por cena (segundos da gravação original); entre eles, cortes de regravação
 CENAS = [
@@ -21,6 +21,19 @@ CENAS = [
     [(161.65, 171.60), (179.70, 187.45), (197.45, 206.20)],    # 6  Mas o salto... (sem as duas regravações)
     [(206.20, 216.10)],                                        # 7  Antes de vender...
 ]
+
+# tratamento para voz "distante" (gravação 16 kHz mono, com eco do cômodo):
+# ruído -> portão suave (reduz a cauda de eco entre palavras) -> EQ (corpo, menos "caixa", presença)
+# -> reamostra e recompõe agudos -> compressão para trazer a voz à frente -> limitador
+TRATAMENTO = ",".join([
+    "highpass=f=85", "afftdn=nf=-25:nr=14:tn=1",
+    "agate=threshold=0.025:ratio=2:range=0.25:attack=8:release=180",
+    "equalizer=f=140:t=q:w=1:g=2.5", "equalizer=f=450:t=q:w=1.2:g=-3.5",
+    "equalizer=f=2800:t=q:w=1:g=3", "equalizer=f=5200:t=q:w=1:g=2",
+    "aresample=44100", "aexciter=amount=1.6:drive=7:blend=0:freq=6000:ceil=16000",
+    "acompressor=threshold=-24dB:ratio=4:attack=4:release=70:makeup=2",
+    "alimiter=limit=0.89:attack=3:release=40",
+])
 
 sil = [tuple(map(float, l.split())) for l in open(os.path.join(PROJ, "voz", "silencios.txt"))]
 
@@ -42,7 +55,7 @@ for i, trechos in enumerate(CENAS):
         filtros.append(f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.015,afade=t=out:st={b-a-0.02:.3f}:d=0.02[s{k}]")
         m.append([a, b, t]); t += b - a
     cadeia = "".join(f"[s{k}]" for k in range(len(segs))) + f"concat=n={len(segs)}:v=0:a=1," \
-             f"atempo={TEMPO},highpass=f=80,afftdn=nf=-28,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,aresample=44100[out]"
+             f"atempo={TEMPO},{TRATAMENTO}[out]"
     dst = os.path.join(PROJ, "audio", f"proc0{i+1}.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-filter_complex", ";".join(filtros) + ";" + cadeia,
                     "-map", "[out]", "-ac", "1", dst], check=True)
