@@ -20,7 +20,7 @@ Vídeo: `projetos/aluguel-hoje-2027/saida/aluguel-hoje-2027.mp4` (~1 min 32 s). 
 | **Total** | **R$ 1.133 (11,33%)** | **~R$ 1.080 (10,8%)** | **~R$ 1.563 (15,6%)** |
 
 ## Narração
-1. Corretor, aluguel! Quanto o dono do imóvel paga de imposto hoje? E o que muda em 2027?
+1. Corretor, com a reforma tributária, você já sabe como vai ficar o aluguel pela pessoa jurídica?
 2. Pessoa física paga só imposto de renda, no carnê-leão: até 27,5%. Num aluguel de dez mil, cerca de R$ 1.840 por mês. E em 2027? Para a maioria, nada muda. IBS e CBS só entram a partir de quatro imóveis alugados, com receita acima de R$ 240 mil por ano.
 3. Na empresa, no lucro presumido, são quatro tributos sobre o aluguel. Imposto de renda, 4,8%. CSLL, 2,88%. PIS e Cofins, 3,65%. Total: 11,33%.
 4. Em 2027, PIS e Cofins saem. Entra a CBS, com redução de 70%: 3,12%. O IBS fica quase zerado até 2028. Imposto de renda e CSLL continuam.

@@ -18,7 +18,7 @@ B.SAIDA = os.path.join(B.PROJ, "saida"); os.makedirs(B.SAIDA, exist_ok=True)
 B.NOME = "aluguel-hoje-2027"
 B.AUDIO = "audio"
 B.NARRA = [
-    "Corretor, aluguel! Quanto o dono do imóvel paga de imposto hoje? E o que muda em dois mil e vinte e sete?",
+    "Corretor, com a reforma tributária, você já sabe como vai ficar o aluguel pela pessoa jurídica?",
     "Pessoa física paga só imposto de renda, no carnê-leão: até vinte e sete e meio por cento. Num aluguel de dez mil, cerca de mil oitocentos e quarenta reais por mês. E em dois mil e vinte e sete? Para a maioria, nada muda. I-B-S e C-B-S só entram a partir de quatro imóveis alugados, com receita acima de duzentos e quarenta mil por ano.",
     "Na empresa, no lucro presumido, são quatro tributos sobre o aluguel. Imposto de renda, quatro vírgula oito por cento. C-S-L-L, dois vírgula oitenta e oito. PIS e Cofins, três vírgula sessenta e cinco. Total: onze vírgula trinta e três por cento.",
     "Em dois mil e vinte e sete, PIS e Cofins saem. Entra a C-B-S, com redução de setenta por cento: três vírgula doze por cento. O I-B-S fica quase zerado até dois mil e vinte e oito. Imposto de renda e C-S-L-L continuam.",
@@ -46,11 +46,11 @@ def cena(i):
     fb, fr, fv, fvx = F("Bold", 40), F("Regular", 32), F("Black", 50), F("Black", 60)
     if i == 0:
         els.append(Sprite(kicker("Para corretores de imóveis"), M, Y_K, 0.0, sobe=0))
-        tit = Palavras([P("Aluguel: quanto"), P("o dono paga"), P("hoje e em"), P("2027?", COBRE, "sub")], 470, 0.15, tam=104)
+        tit = Palavras([P("Com a reforma,"), P("você já sabe"), P("como fica o"), P("aluguel pela"), P("empresa?", COBRE, "sub")], 430, 0.15, tam=104)
         els.append(tit)
         f = F("Regular", 40)
-        for k, l in enumerate(["Pessoa física x empresa,", "com exemplo em reais."]):
-            els.append(Sprite(spr_texto(l, f, CARVAO), M, tit.y_fim + 60 + k * 54, q(0, "e o que muda")))
+        for k, l in enumerate(["Hoje, 2027 e 2033,", "com exemplo em reais."]):
+            els.append(Sprite(spr_texto(l, f, CARVAO), M, tit.y_fim + 60 + k * 54, q(0, "pessoa jurídica")))
     elif i == 1:
         els.append(Sprite(kicker("Pessoa física · carnê-leão"), M, Y_K, 0.0, sobe=0))
         tit = Palavras([P("Só imposto"), P("de renda")], Y_T, 0.1); els.append(tit)
@@ -147,10 +147,8 @@ def cena(i):
 def capa():
     im = Image.new("RGBA", (W, B.H), B.FUNDO); d = ImageDraw.Draw(im)
     im.alpha_composite(kicker("Para corretores de imóveis"), (M, 420))
-    tit = Palavras([P("Aluguel: quanto"), P("paga hoje"), P("e em")], 490, -10, tam=110)
+    tit = Palavras([P("Aluguel pela"), P("empresa: já sabe"), P("como fica?", COBRE, "sub")], 490, -10, tam=110)
     tit.desenhar(im, d, 99)
-    t2 = Palavras([[("2027", COBRE, "sub")]], 490 + 2 * int(110 * 1.14), -10, tam=110, x=M + tit.f.getlength("e em "))
-    t2.desenhar(im, d, 99)
     y = tit.y_fim + 50; c, p = card("%", "Empresa hoje: 11,33%\n2027: ~10,8%", "pessoa física: até 27,5% de IR", rotulo="PESSOA FÍSICA X EMPRESA")
     im.alpha_composite(c, (M - p, y - p))
     f = F("Regular", 40)
