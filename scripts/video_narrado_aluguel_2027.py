@@ -18,13 +18,13 @@ B.SAIDA = os.path.join(B.PROJ, "saida"); os.makedirs(B.SAIDA, exist_ok=True)
 B.NOME = "aluguel-hoje-2027"
 B.AUDIO = "audio"
 B.NARRA = [
-    "Corretor, com a reforma tributária, você já sabe como vai ficar o aluguel pela pessoa jurídica?",
+    "Locador, com a reforma tributária, você já sabe como vai ficar o seu aluguel pela pessoa jurídica?",
     "Pessoa física paga só imposto de renda, no carnê-leão: até vinte e sete e meio por cento. Num aluguel de dez mil, cerca de mil oitocentos e quarenta reais por mês. E em dois mil e vinte e sete? Para a maioria, nada muda. I-B-S e C-B-S só entram a partir de quatro imóveis alugados, com receita acima de duzentos e quarenta mil por ano.",
     "Na empresa, no lucro presumido, são quatro tributos sobre o aluguel. Imposto de renda, quatro vírgula oito por cento. C-S-L-L, dois vírgula oitenta e oito. PIS e Cofins, três vírgula sessenta e cinco. Total: onze vírgula trinta e três por cento.",
     "Em dois mil e vinte e sete, PIS e Cofins saem. Entra a C-B-S, com redução de setenta por cento: três vírgula doze por cento. O I-B-S fica quase zerado até dois mil e vinte e oito. Imposto de renda e C-S-L-L continuam.",
     "Num aluguel de dez mil, a empresa paga hoje mil cento e trinta e três reais. Em dois mil e vinte e sete, cerca de mil e oitenta. Quase igual.",
     "Mas, em dois mil e trinta e três, com o I-B-S completo, passa de mil e quinhentos. Se o inquilino for empresa, ele aproveita o crédito. Se for pessoa física, não. Por isso, revise os contratos de aluguel ainda em dois mil e vinte e seis.",
-    "Antes de alugar pela empresa ou pela pessoa física, oriente seu cliente a falar com o advogado de sua confiança.",
+    "Antes de decidir se aluga pela empresa ou pela pessoa física, fale com o advogado de sua confiança.",
 ]
 B.AUD = [B.dur_audio(i) for i in range(7)]
 q = B.quando
@@ -45,8 +45,8 @@ def cena(i):
     els = []; Y_K, Y_T = 250, 318
     fb, fr, fv, fvx = F("Bold", 40), F("Regular", 32), F("Black", 50), F("Black", 60)
     if i == 0:
-        els.append(Sprite(kicker("Para corretores de imóveis"), M, Y_K, 0.0, sobe=0))
-        tit = Palavras([P("Com a reforma,"), P("você já sabe"), P("como fica o"), P("aluguel pela"), P("empresa?", COBRE, "sub")], 430, 0.15, tam=104)
+        els.append(Sprite(kicker("Para quem aluga imóveis"), M, Y_K, 0.0, sobe=0))
+        tit = Palavras([P("Com a reforma,"), P("você já sabe"), P("como fica o seu"), P("aluguel pela"), P("empresa?", COBRE, "sub")], 430, 0.15, tam=104)
         els.append(tit)
         f = F("Regular", 40)
         for k, l in enumerate(["Hoje, 2027 e 2033,", "com exemplo em reais."]):
@@ -137,8 +137,8 @@ def cena(i):
             c, p = card(tp, t1, s1, tit_tam=42); els.append(Sprite(c, M - p, y - p, q(5, tr))); y += c.height - 2 * p + 30
         els.append(rodape("2033: IBS + CBS com redução de 70% (~7,95%) + IRPJ e CSLL = ~15,6%.\nProjeção: alíquota combinada ainda indefinida (26,5% de referência).", 1490, q(5, "por isso") + 0.6))
     elif i == 6:
-        tit = Palavras([P("Antes de alugar"), P("pela empresa ou pela"), P("pessoa física, oriente"), P("seu cliente a falar"), P("com o") + P("advogado", COBRE, "sub"), P("de sua confiança.", COBRE, "sub")],
-                       380, 0.1, tam=80, centro=True)
+        tit = Palavras([P("Antes de decidir se"), P("aluga pela empresa ou"), P("pela pessoa física,"), P("fale com o") + P("advogado", COBRE, "sub"), P("de sua confiança.", COBRE, "sub")],
+                       400, 0.1, tam=84, centro=True)
         els.append(tit)
         els.append(("logo", tit.y_fim + 90, q(6, "advogado") + 0.4))
     return els
@@ -146,7 +146,7 @@ def cena(i):
 
 def capa():
     im = Image.new("RGBA", (W, B.H), B.FUNDO); d = ImageDraw.Draw(im)
-    im.alpha_composite(kicker("Para corretores de imóveis"), (M, 420))
+    im.alpha_composite(kicker("Para quem aluga imóveis"), (M, 420))
     tit = Palavras([P("Aluguel pela"), P("empresa: já sabe"), P("como fica?", COBRE, "sub")], 490, -10, tam=110)
     tit.desenhar(im, d, 99)
     y = tit.y_fim + 50; c, p = card("%", "Empresa hoje: 11,33%\n2027: ~10,8%", "pessoa física: até 27,5% de IR", rotulo="PESSOA FÍSICA X EMPRESA")
