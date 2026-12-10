@@ -17,7 +17,8 @@ CENAS = [
     [(47.80, 62.60), (64.60, 73.65), (82.75, 90.15)],          # 2  Hoje... (sem "PIS e Cofins 3,35%")
     [(91.15, 101.95)],                                         # 3  Numa venda de 500 mil...
     [(102.95, 135.15)],                                        # 4  Em 2027...
-    [(136.70, 148.45), (154.05, 159.65)],                      # 5  No mesmo exemplo... (sem "o total cai cai. Cancelo...")
+    [(136.70, 143.80)],                                        # 5  No mesmo exemplo... até "duzentos mil" (valores
+                                                               #    da CBS 11,3% ficaram desatualizados: só na tela)
     [(161.65, 171.60), (179.70, 187.45), (197.45, 206.20)],    # 6  Mas o salto... (sem as duas regravações)
     [(206.20, 216.10)],                                        # 7  Antes de vender...
 ]

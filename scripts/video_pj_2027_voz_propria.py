@@ -11,6 +11,7 @@ import video_narrado_tributacao as B
 
 B.SAIDA = os.path.join(B.PROJ, "saida-voz-propria"); os.makedirs(B.SAIDA, exist_ok=True)
 B.NOME = "empresa-venda-imovel-hoje-2027-voz-propria"
+B.AUDIO = "audio"
 B.AUD = [B.dur_audio(i) for i in range(7)]
 _m = json.load(open(os.path.join(B.PROJ, "voz", "mapa.json")))
 TEMPO, MAPA = _m["tempo"], _m["mapa"]
@@ -23,7 +24,7 @@ ORIG = {
     (2, "são até"): 93.10, (2, "com lucro"): 97.97,
     (3, "pis e cofins saem"): 105.03, (3, "entra a"): 107.67, (3, "sobre o preço"): 115.07,
     (3, "o i-b-s"): 124.20, (3, "imposto de renda e"): 129.58,
-    (4, "a c-b-s incide"): 140.97, (4, "o total cai"): 154.19,
+    (4, "a c-b-s incide"): 140.97, (4, "o total cai"): 143.80,   # fala cortada: total entra ao fim da frase
     (5, "em dois mil e trinta"): 164.88, (5, "e, se o custo"): 179.82, (5, "por isso"): 197.59,
     (6, "advogado"): 210.47,
 }
@@ -39,5 +40,10 @@ def quando(cena, trecho, atraso=-0.15):
 
 V.q = quando
 B.quando = quando
+
+_dur = B.dur_cena
+def dur_cena(i, els):   # cena 5 sem os valores falados: tempo extra para ler a tabela
+    return _dur(i, els) + (2.5 if i == 4 else 0)
+B.dur_cena = dur_cena
 if __name__ == "__main__":
     {"previas": B.previas, "render": B.render}[sys.argv[1]]()

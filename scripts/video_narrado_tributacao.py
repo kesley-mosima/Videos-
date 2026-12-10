@@ -34,9 +34,11 @@ NARRA = [
     "Antes de fechar o negócio, oriente seu cliente a falar com o advogado de sua confiança.",
 ]
 
+AUDIO = "audio"   # pasta (dentro de PROJ) com os proc0N.wav da narração
+
 def dur_audio(i):
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
-                          os.path.join(PROJ, "audio", f"proc0{i+1}.wav")], capture_output=True, text=True).stdout
+                          os.path.join(PROJ, AUDIO, f"proc0{i+1}.wav")], capture_output=True, text=True).stdout
     return float(out)
 
 AUD = [dur_audio(i) for i in range(7)]
@@ -317,7 +319,7 @@ def render():
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", video], check=True)
     entradas, filtros = [], []
     for i in range(7):
-        entradas += ["-i", os.path.join(PROJ, "audio", f"proc0{i+1}.wav")]
+        entradas += ["-i", os.path.join(PROJ, AUDIO, f"proc0{i+1}.wav")]
         ms = int((inicios[i] + 0.2) * 1000); filtros.append(f"[{i+1}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay={ms}|{ms}[a{i}]")
     fc = ";".join(filtros) + ";" + "".join(f"[a{i}]" for i in range(7)) + \
          f"amix=inputs=7:normalize=0,loudnorm=I=-14:TP=-1.5,aresample=44100,apad,atrim=0:{t_acum:.3f}[out]"
