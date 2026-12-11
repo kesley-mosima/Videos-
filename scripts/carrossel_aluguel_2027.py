@@ -137,7 +137,7 @@ def slides():
         d.text((M, y + 22), r, font=F("Bold", 36), fill=VERDE, anchor="lm")
         wb = int(wmax * v / 1563); d.rounded_rectangle([M, y + 46, M + wb, y + 92], 14, fill=cor)
         d.text((M + wb + 20, y + 69), txt, font=F("Black", 40), fill=COBRE if "2033" in r else VERDE, anchor="lm"); y += 98
-    c, p = card("check", "Créditos reduzem a conta", "IBS/CBS pago em reformas, manutenção,\nadministração e compra de imóvel vira crédito",
+    c, p = card("check", "Créditos podem reduzir a conta", "IBS/CBS pago em reformas, manutenção,\nadministração e compra de imóvel\npode virar crédito",
                 tit_tam=40)
     im.alpha_composite(c, (M - p, y + 24 - p))
     nota(d, "2033: ~15,6% antes dos créditos (projeção; alíquota ainda indefinida).\nCrédito só do IBS/CBS cobrado pelo fornecedor (LC 214/2025).")
