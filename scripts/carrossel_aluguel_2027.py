@@ -129,16 +129,18 @@ def slides():
     # 6 — 2033
     im, d = base(5)
     im.alpha_composite(kicker("Empresa: e depois de 2027"), (M, Y_K))
-    t = titulo(im, d, [P("O salto"), P("vem depois", COBRE, "sub")])
-    barras = [("Pessoa física", 1840, "~R$ 1.840", CINZA), ("Empresa hoje", 1133, "R$ 1.133", CINZA),
+    t = titulo(im, d, [P("O salto"), P("vem depois", COBRE, "sub")], tam=72)
+    barras = [("Empresa hoje", 1133, "R$ 1.133", CINZA),
               ("Empresa 2027", 1080, "~R$ 1.080", VERDE), ("Empresa 2033", 1563, "mais de R$ 1.500", COBRE)]
-    y = t.y_fim + 50; wmax = WP - 400
+    y = t.y_fim + 36; wmax = WP - 400
     for r, v, txt, cor in barras:
         d.text((M, y + 22), r, font=F("Bold", 36), fill=VERDE, anchor="lm")
-        wb = int(wmax * v / 1840); d.rounded_rectangle([M, y + 46, M + wb, y + 92], 14, fill=cor)
-        d.text((M + wb + 20, y + 69), txt, font=F("Black", 40), fill=COBRE if "2033" in r else VERDE, anchor="lm"); y += 120
-    d.text((M, y + 30), "Com o IBS completo, a carga\nda empresa sobe para ~15,6%.", font=F("Bold", 46), fill=VERDE, spacing=12)
-    nota(d, "2033: IBS + CBS com redução de 70% (~7,95%) + IRPJ e CSLL = ~15,6%.\nProjeção: alíquota combinada ainda indefinida (26,5% de referência).")
+        wb = int(wmax * v / 1563); d.rounded_rectangle([M, y + 46, M + wb, y + 92], 14, fill=cor)
+        d.text((M + wb + 20, y + 69), txt, font=F("Black", 40), fill=COBRE if "2033" in r else VERDE, anchor="lm"); y += 98
+    c, p = card("check", "Créditos reduzem a conta", "IBS/CBS pago em reformas, manutenção,\nadministração e compra de imóvel vira crédito",
+                tit_tam=40)
+    im.alpha_composite(c, (M - p, y + 24 - p))
+    nota(d, "2033: ~15,6% antes dos créditos (projeção; alíquota ainda indefinida).\nCrédito só do IBS/CBS cobrado pelo fornecedor (LC 214/2025).")
     out.append(fecha(im, "slide-06.png"))
 
     # 7 — pontos de atenção
